@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>抽奖页面</title>
+    <link rel="stylesheet" href="style.css?v=20241219">
+</head>
+<body>
+    <div class="main-flex-layout">
+        <div class="prize-left-panel">
+            <div class="prize-rounds-bar" id="prizeRoundsBar"></div>
+            <div class="prize-image-area" id="prizeImageArea"></div>
+        </div>
+        <div class="main-content">
+            <h1 class="title">抽奖页面</h1>
+            <div class="mode-selector">
+                <label class="mode-option">
+                    <input type="radio" name="drawMode" value="single" checked>
+                    <span>单次抽取</span>
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="drawMode" value="batch">
+                    <span>批量抽取</span>
+                </label>
+            </div>
+            <div class="name-display-container" id="nameDisplayContainer">
+                <div class="name-display" id="nameDisplay" style="color: #999;">中奖区</div>
+            </div>
+            <div class="button-group">
+                <button id="startBtn">开始</button>
+                <button id="pauseBtn">暂停</button>
+                <button id="editBtn">编辑名单</button>
+                <button id="configBtn">配置奖品</button>
+                <button id="backgroundBtn">背景配置</button>
+                <button id="musicBtn">音乐配置</button>
+                <button id="exportBtn">导出名单</button>
+            </div>
+            <div class="result-list" id="resultList"></div>
+        </div>
+    </div>
+    <!-- 浏览次数显示 -->
+    <div class="click-counter" id="clickCounter">浏览次数: 0</div>
+    <!-- 作者链接 -->
+    <div class="author-link">
+        <a href="https://ayoyoqiu.github.io/yoyo/" target="_blank">@ yoyo</a>
+    </div>
+    <!-- 编辑名单弹窗 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2>编辑名单</h2>
+            <div class="edit-tip">注意：只配置1次，不可重复配置名单</div>
+            <textarea id="nameTextarea" rows="15"></textarea>
+            <div class="modal-buttons">
+                <button id="saveNamesBtn">保存</button>
+                <button id="closeModalBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+    <!-- 配置奖品弹窗 -->
+    <div class="modal" id="configModal">
+        <div class="modal-content config-modal-content">
+            <h2>配置奖品</h2>
+            <div id="prizeConfigList" class="prize-config-list"></div>
+            <div class="modal-buttons">
+                <button id="addPrizeBtn">添加奖品</button>
+                <button id="saveConfigBtn">保存配置</button>
+                <button id="closeConfigBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+    <!-- 背景配置弹窗 -->
+    <div class="modal" id="backgroundModal">
+        <div class="modal-content background-modal-content">
+            <h2>背景配置</h2>
+            <div class="background-config-section">
+                <div class="config-field">
+                    <label>背景图片URL（建议图片大小 <6MB，推荐尺寸 1920*1080 或 2560*1440，比例 16:9）：</label>
+                    <input type="text" id="backgroundUrlInput" placeholder="https://example.com/background.jpg">
+                    <button id="resetBackgroundBtn" class="reset-btn">恢复默认</button>
+                </div>
+                <div class="config-field">
+                    <label>背景预览：</label>
+                    <img id="backgroundPreviewImg" src="" alt="背景预览" class="background-preview-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'%3E%3Crect fill=\'%23ddd\' width=\'200\' height=\'120\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23999\'%3E无图片%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="saveBackgroundBtn">保存背景</button>
+                <button id="closeBackgroundBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+    <!-- 音乐配置弹窗 -->
+    <div class="modal" id="musicModal">
+        <div class="modal-content music-modal-content">
+            <h2>音乐配置</h2>
+            <div class="music-config-section">
+                <div class="config-field">
+                    <label>上传音频文件（支持 MP3、WAV、OGG 等格式，建议 < 10MB）：</label>
+                    <input type="file" id="musicFileInput" accept="audio/*">
+                    <button id="deleteMusicBtn" class="delete-music-btn" style="display:none;">删除音乐</button>
+                </div>
+                <div class="config-field" id="currentMusicInfo" style="display:none;">
+                    <label>当前音乐：</label>
+                    <div class="music-info">
+                        <span id="musicFileName"></span>
+                        <button id="previewMusicBtn" class="preview-btn">试听</button>
+                    </div>
+                </div>
+                <audio id="musicPreview" controls style="display:none; width:100%; margin-top:10px;"></audio>
+            </div>
+            <div class="modal-buttons">
+                <button id="saveMusicBtn">保存</button>
+                <button id="closeMusicBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js?v=20241219"></script>
+</body>
+</html> 
